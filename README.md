@@ -30,8 +30,10 @@ src/
   scripts/site.ts         # revelados, parallax, controles de galería y lightbox
   styles/global.css       # sistema visual y responsive
 public/                   # favicon, manifiesto y robots
-assets/                   # imágenes originales heredadas del portafolio Flutter
-lib/, android/, ios/...   # código Flutter conservado como referencia
+assets/                   # imágenes originales del portafolio
+dist/                     # sitio generado
+node_modules/             # dependencias instaladas
+.astro/                   # caché de Astro
 ```
 
 ## Rutas
