@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+import type { Locale } from '../i18n/config';
+import { ui } from '../i18n/ui';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const t = ui[locale];
+const total = String(project.gallery.length).padStart(2, '0');
+---
+
+<section class="project-gallery" data-gallery aria-labelledby="gallery-title">
+  <div class="container project-gallery__heading">
+    <div>
+      <p class="eyebrow" data-reveal>{t.galleryIntro}</p>
+      <h2 id="gallery-title" data-reveal>{t.gallery}</h2>
+    </div>
+    <div class="project-gallery__controls" data-reveal>
+      <span class="project-gallery__count" aria-live="polite"><b data-gallery-current>01</b> / {total}</span>
+      <button type="button" data-gallery-prev aria-label={t.previousImage}>←</button>
+      <button type="button" data-gallery-next aria-label={t.nextImage}>→</button>
+    </div>
+  </div>
+
+  <div class="project-gallery__scroller" data-gallery-scroller tabindex="0" aria-label={`${t.gallery}: ${project.title}`}>
+    {project.gallery.map((image, index) => (
+      <button
+        class="project-gallery__slide"
+        type="button"
+        data-gallery-slide={index}
+        aria-label={`${t.openImage} ${index + 1}: ${project.title}`}
+      >
+        <Image
+          src={image}
+          alt={`${project.title} · ${locale === 'es' ? 'Pantalla' : 'Screen'} ${index + 1}`}
+          widths={[320, 480, 640]}
+          sizes="(max-width: 800px) 68vw, 320px"
+          format="webp"
+          quality={84}
+          loading="lazy"
+        />
+        <span class="project-gallery__zoom" aria-hidden="true">+</span>
+      </button>
+    ))}
+  </div>
+
+  <dialog class="lightbox" data-lightbox aria-label={t.openImage}>
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label={t.closeImage}>×</button>
+    <img data-lightbox-image alt="" />
+    <p data-lightbox-caption></p>
+  </dialog>
+</section>

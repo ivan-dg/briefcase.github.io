@@ -1,0 +1,24 @@
+{
+  "name": "ivan-gustin-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ivan Gustin's bilingual software engineering portfolio, built with Astro.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.6.0",
+    "@fontsource-variable/instrument-sans": "^5.2.8",
+    "@fontsource/kanit": "^5.2.6",
+    "@fontsource/space-mono": "^5.2.6",
+    "astro": "^5.16.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.3"
+  }
+}

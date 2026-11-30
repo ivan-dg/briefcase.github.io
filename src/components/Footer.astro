@@ -1,0 +1,40 @@
+---
+import type { Locale } from '../i18n/config';
+import { homePath } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import ArrowUpRight from './ArrowUpRight.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const year = new Date().getFullYear();
+---
+
+<footer class="contact-footer" id="contact">
+  <div class="contact-footer__orb" aria-hidden="true"></div>
+  <div class="container contact-footer__inner">
+    <p class="eyebrow eyebrow--light" data-reveal>{t.contactKicker}</p>
+    <h2 data-reveal>{t.contactTitle}</h2>
+    <p class="contact-footer__intro" data-reveal>{t.contactBody}</p>
+
+    <a class="contact-footer__email" href="mailto:ivandgustin@gmail.com" data-reveal>
+      <span>ivandgustin@gmail.com</span>
+      <span class="contact-footer__email-icon"><ArrowUpRight /></span>
+    </a>
+
+    <div class="contact-footer__links" data-reveal>
+      <a href="https://www.linkedin.com/in/ivandgu/" target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight /></a>
+      <a href="https://wa.me/573195126070" target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight /></a>
+      <a href={homePath(locale)}>Ivan Gustin Co.</a>
+    </div>
+
+    <div class="contact-footer__bottom">
+      <span>© {year} Ivan Gustin</span>
+      <span>{t.footerNote}</span>
+      <a href="#top">{t.backToTop} ↑</a>
+    </div>
+  </div>
+</footer>

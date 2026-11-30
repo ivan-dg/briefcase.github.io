@@ -1,0 +1,74 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '@fontsource/kanit/700.css';
+import '@fontsource/kanit/800.css';
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
+import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import type { Locale } from '../i18n/config';
+import { homePath } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import defaultSocialImage from '../../assets/icon.webp';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  alternatePath: string;
+  image?: ImageMetadata;
+}
+
+const { title, description, locale, alternatePath, image = defaultSocialImage } = Astro.props;
+const t = ui[locale];
+const base = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, base);
+const esUrl = locale === 'es' ? canonical : new URL(alternatePath, base);
+const enUrl = locale === 'en' ? canonical : new URL(alternatePath, base);
+const socialImage = new URL(image.src, base);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="description" content={description} />
+    <meta name="author" content="Ivan Gustin" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="es" href={esUrl.href} />
+    <link rel="alternate" hreflang="en" href={enUrl.href} />
+    <link rel="alternate" hreflang="x-default" href={esUrl.href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ivan Gustin · Portfolio" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_CO' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body id="top" data-locale={locale}>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <Header locale={locale} alternatePath={alternatePath} />
+    <slot />
+    <Footer locale={locale} />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

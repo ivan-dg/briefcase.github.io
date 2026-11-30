@@ -1,0 +1,32 @@
+---
+import type { Locale } from '../i18n/config';
+import { homePath, sectionPath } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import ArrowUpRight from './ArrowUpRight.astro';
+
+interface Props {
+  locale: Locale;
+  alternatePath: string;
+}
+
+const { locale, alternatePath } = Astro.props;
+const t = ui[locale];
+---
+
+<header class="site-header" data-header>
+  <a class="brand" href={homePath(locale)} aria-label={`Ivan Gustin · ${t.backHome}`}>
+    <span class="brand__mark" aria-hidden="true">IG<span>®</span></span>
+    <span class="brand__name">Ivan Gustin<small>Software Engineer</small></span>
+  </a>
+
+  <nav class="site-nav" aria-label={t.navLabel}>
+    <a href={sectionPath(locale, 'work')}>{t.work}</a>
+    <a class="site-nav__about" href={sectionPath(locale, 'about')}>{t.about}</a>
+    <a href="#contact">{t.contact}</a>
+  </nav>
+
+  <a class="language-switch" href={alternatePath} hreflang={locale === 'es' ? 'en' : 'es'} aria-label={t.languageLabel}>
+    <span>{t.languageName}</span>
+    <ArrowUpRight />
+  </a>
+</header>

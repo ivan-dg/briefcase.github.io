@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ui } from '../i18n/ui';
+
+const t = ui.es;
+---
+
+<BaseLayout title={`404 · ${t.notFoundTitle}`} description={t.notFoundBody} locale="es" alternatePath="/en/">
+  <main id="main" class="not-found">
+    <div class="container not-found__inner">
+      <p class="eyebrow">Error 404</p>
+      <h1>{t.notFoundTitle}</h1>
+      <p>{t.notFoundBody}</p>
+      <a class="button button--dark" href="/">{t.notFoundAction}<span aria-hidden="true">↗</span></a>
+    </div>
+  </main>
+</BaseLayout>

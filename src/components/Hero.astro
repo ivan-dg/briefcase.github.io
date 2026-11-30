@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/config';
+import { projectPath, sectionPath } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import { projects } from '../data/projects';
+import ArrowUpRight from './ArrowUpRight.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const [mainProject, secondProject, thirdProject] = [projects[0], projects[3], projects[5]];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__grid-lines" aria-hidden="true"></div>
+  <div class="container hero__layout">
+    <div class="hero__copy">
+      <p class="eyebrow" data-reveal>{t.heroKicker}<span class="status-dot" aria-hidden="true"></span></p>
+      <h1 id="hero-title">
+        <span data-reveal style="--reveal-delay: 60ms">{t.heroTitleA}</span>
+        <span data-reveal style="--reveal-delay: 120ms">{t.heroTitleB}</span>
+        <span class="hero__title-accent" data-reveal style="--reveal-delay: 180ms">{t.heroTitleC}</span>
+      </h1>
+      <p class="hero__intro" data-reveal style="--reveal-delay: 240ms">{t.heroIntro}</p>
+      <div class="hero__actions" data-reveal style="--reveal-delay: 300ms">
+        <a class="button button--dark" href={sectionPath(locale, 'work')}>
+          <span>{t.heroPrimary}</span><ArrowUpRight />
+        </a>
+        <a class="text-link" href="#contact">{t.heroSecondary}<span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="hero-stage" data-hero-stage data-reveal style="--reveal-delay: 180ms" role="group" aria-label={t.heroVisualLabel}>
+      <div class="hero-stage__halo" aria-hidden="true"></div>
+      <a class="hero-card hero-card--main" href={projectPath(locale, mainProject.slug)} aria-label={`${t.viewProject}: ${mainProject.title}`}>
+        <Image
+          src={mainProject.cover}
+          alt={mainProject.summary[locale]}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 800px) 74vw, 34vw"
+          format="webp"
+          quality={84}
+          loading="eager"
+          fetchpriority="high"
+        />
+        <span class="hero-card__caption"><span>01 / {mainProject.title}</span><ArrowUpRight /></span>
+      </a>
+
+      <a class="hero-card hero-card--secondary" href={projectPath(locale, secondProject.slug)} aria-label={`${t.viewProject}: ${secondProject.title}`}>
+        <Image
+          src={secondProject.cover}
+          alt=""
+          widths={[280, 480]}
+          sizes="(max-width: 800px) 34vw, 15vw"
+          format="webp"
+          quality={80}
+        />
+        <span class="hero-card__mini-title">{secondProject.title}</span>
+      </a>
+
+      <a class="hero-card hero-card--tertiary" href={projectPath(locale, thirdProject.slug)} aria-label={`${t.viewProject}: ${thirdProject.title}`}>
+        <Image
+          src={thirdProject.cover}
+          alt=""
+          widths={[240, 400]}
+          sizes="(max-width: 800px) 31vw, 13vw"
+          format="webp"
+          quality={80}
+        />
+      </a>
+
+      <div class="hero-stage__badge" aria-hidden="true">
+        <strong>07</strong><span>Projects<br />Proyectos</span>
+      </div>
+      <span class="hero-stage__spark" aria-hidden="true">✳</span>
+    </div>
+  </div>
+
+  <div class="container hero__foot">
+    <span>{t.aboutLocation}</span>
+    <a href={sectionPath(locale, 'work')}><span class="hero__scroll-line" aria-hidden="true"></span>{t.scroll}</a>
+    <span>ES / EN</span>
+  </div>
+</section>

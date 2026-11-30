@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+import type { Locale } from '../i18n/config';
+import { projectPath } from '../i18n/config';
+import { ui } from '../i18n/ui';
+import ArrowUpRight from './ArrowUpRight.astro';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  index: number;
+}
+
+const { project, locale, index } = Astro.props;
+const t = ui[locale];
+const number = String(index + 1).padStart(2, '0');
+---
+
+<article class={`project-card project-card--${index}`} style={`--project-accent: ${project.accent}; --reveal-delay: ${(index % 2) * 80}ms`} data-reveal>
+  <a href={projectPath(locale, project.slug)} aria-label={`${t.viewProject}: ${project.title}`}>
+    <div class="project-card__media" transition:name={`project-cover-${project.slug}`}>
+      <Image
+        src={project.cover}
+        alt={project.summary[locale]}
+        widths={[480, 768, 1100, 1500]}
+        sizes={index === 0 ? '(max-width: 800px) 100vw, 90vw' : '(max-width: 800px) 100vw, 55vw'}
+        format="webp"
+        quality={82}
+        loading="lazy"
+        style={`object-position: ${project.coverPosition ?? 'center'}`}
+      />
+      <span class="project-card__open" aria-hidden="true"><ArrowUpRight /></span>
+      <span class="project-card__index" aria-hidden="true">/{number}</span>
+    </div>
+    <div class="project-card__body">
+      <div class="project-card__meta"><span>{number}</span><span>{project.category[locale]}</span></div>
+      <h3 transition:name={`project-title-${project.slug}`}>{project.title}</h3>
+      <p>{project.summary[locale]}</p>
+      <span class="project-card__link">{t.viewProject}<ArrowUpRight /></span>
+    </div>
+  </a>
+</article>

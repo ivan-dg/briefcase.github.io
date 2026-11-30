@@ -7,7 +7,7 @@
 .atom/
 .build/
 .buildlog/
-.history
+.history/
 .svn/
 .swiftpm/
 migrate_working_dir/
@@ -18,12 +18,14 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# Astro / Node
+node_modules/
+dist/
+.astro/
+.env
+.env.production
 
-# Flutter/Dart/Pub related
+# Flutter/Dart (legacy source kept for reference)
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
