@@ -692,12 +692,14 @@ h3 {
 .project-card--4 { grid-column: span 7; }
 .project-card--5 { grid-column: span 7; }
 .project-card--6 { grid-column: span 5; }
+.project-card--7 { grid-column: span 12; }
 
 .project-card a {
   display: block;
 }
 
-.project-card--0 a {
+.project-card--0 a,
+.project-card--7 a {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.75fr);
   align-items: center;
@@ -728,6 +730,10 @@ h3 {
 }
 
 .project-card--0 .project-card__media {
+  aspect-ratio: 1.85;
+}
+
+.project-card--7 .project-card__media {
   aspect-ratio: 1.85;
 }
 
@@ -785,7 +791,8 @@ h3 {
   padding-top: 1.4rem;
 }
 
-.project-card--0 .project-card__body {
+.project-card--0 .project-card__body,
+.project-card--7 .project-card__body {
   padding-top: 0;
 }
 
@@ -813,7 +820,8 @@ h3 {
   transition: color 0.35s ease;
 }
 
-.project-card--0 h3 {
+.project-card--0 h3,
+.project-card--7 h3 {
   font-size: clamp(2.6rem, 4.5vw, 5rem);
 }
 
@@ -1619,6 +1627,10 @@ h3 {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
   }
 
+  .project-card--7 a {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr);
+  }
+
   .about-section__headline,
   .project-overview__grid {
     gap: 3rem;
@@ -1698,12 +1710,22 @@ h3 {
     grid-column: 1 / -1;
   }
 
+  .project-card--7 {
+    grid-column: 1 / -1;
+  }
+
   .project-card--0 a {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
 
+  .project-card--7 a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
   .project-card--0 .project-card__media,
+  .project-card--7 .project-card__media,
   .project-card--2 .project-card__media,
   .project-card--3 .project-card__media,
   .project-card--6 .project-card__media {
@@ -1711,7 +1733,8 @@ h3 {
   }
 
   .project-card h3,
-  .project-card--0 h3 {
+  .project-card--0 h3,
+  .project-card--7 h3 {
     font-size: clamp(1.8rem, 4.5vw, 2.6rem);
   }
 
@@ -1814,8 +1837,13 @@ h3 {
     grid-column: 1;
   }
 
+  .project-card--7 {
+    grid-column: 1;
+  }
+
   .project-card__media,
   .project-card--0 .project-card__media,
+  .project-card--7 .project-card__media,
   .project-card--2 .project-card__media,
   .project-card--3 .project-card__media,
   .project-card--6 .project-card__media {

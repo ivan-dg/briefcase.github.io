@@ -40,6 +40,34 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'menu-restaurante',
+    title: 'Menú Digital',
+    category: { es: 'Gastronomía · Web', en: 'Food and dining · Web' },
+    summary: {
+      es: 'Un menú digital para consultar platos, precios y categorías desde cualquier dispositivo.',
+      en: 'A digital menu to browse dishes, prices and categories from any device.',
+    },
+    description: {
+      es: [
+        'Menú Digital presenta la carta del local en una interfaz clara, pensada para consultarse desde el móvil en la mesa o antes de visitar el restaurante.',
+        'Los platos se organizan por categorías con sus precios, de modo que el cliente encuentra lo que busca sin depender de una carta impresa.',
+      ],
+      en: [
+        'Menú Digital presents the venue’s menu in a clear interface designed to be browsed on a phone at the table or before visiting the restaurant.',
+        'Dishes are organized by category with their prices, so guests find what they want without relying on a printed menu.',
+      ],
+    },
+    features: {
+      es: ['Carta organizada por categorías', 'Precios y detalles de cada plato', 'Diseño adaptado a móvil y escritorio'],
+      en: ['Menu organized by category', 'Prices and details for each dish', 'Layout adapted to mobile and desktop'],
+    },
+    cover: asset('restaurante_1.png'),
+    gallery: ['restaurante_2.png', 'restaurante_3.png', 'restaurante_4.png', 'restaurante_5.png', 'restaurante_6.png', 'restaurante_7.png'].map(asset),
+    accent: '#b45309',
+    galleryInk: 'light',
+    links: { web: 'https://menu-resta.netlify.app/' },
+  },
+  {
     slug: 'sqwabl',
     title: 'Sqwabl',
     category: { es: 'Decisiones en grupo · App social', en: 'Group decisions · Social app' },

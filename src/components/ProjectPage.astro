@@ -18,6 +18,7 @@ const { project, locale } = Astro.props;
 const t = ui[locale];
 const index = projects.findIndex((item) => item.slug === project.slug);
 const number = String(index + 1).padStart(2, '0');
+const total = String(projects.length).padStart(2, '0');
 const next = nextProject(project.slug);
 const alternateLocale = locale === 'es' ? 'en' : 'es';
 const alternatePath = projectPath(alternateLocale, project.slug);
@@ -31,7 +32,7 @@ const hasLinks = Object.values(project.links).some(Boolean);
       <div class="container">
         <div class="project-hero__top" data-reveal>
           <a class="text-link" href={homePath(locale)}><span aria-hidden="true">←</span>{t.backHome}</a>
-          <span>{t.projectKicker} · {number}/07</span>
+          <span>{t.projectKicker} · {number}/{total}</span>
         </div>
         <h1 id="project-title" transition:name={`project-title-${project.slug}`}>{project.title}</h1>
         <div class="project-hero__intro">
@@ -97,7 +98,7 @@ const hasLinks = Object.values(project.links).some(Boolean);
         <p class="eyebrow" data-reveal>{t.nextProject}</p>
         <a href={projectPath(locale, next.slug)} data-reveal>
           <div class="next-project__title">
-            <span>{String((index + 1) % projects.length + 1).padStart(2, '0')} / 07</span>
+            <span>{String((index + 1) % projects.length + 1).padStart(2, '0')} / {total}</span>
             <h2 id="next-project-title" transition:name={`project-title-${next.slug}`}>{next.title}</h2>
             <span class="next-project__arrow"><ArrowUpRight /></span>
           </div>
